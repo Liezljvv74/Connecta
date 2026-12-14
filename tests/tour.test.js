@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { needsTour, runTour, CARDS } from '../js/tour.js';
-import { installApp } from '../js/install.js';
+import { installApp, shouldOfferBar } from '../js/install.js';
 import { emptyData } from '../js/core/model.js';
 
 // Answers each card with the next value and records which buttons were offered.
@@ -55,4 +55,11 @@ test('an iPad that calls itself a Mac gets the Safari steps', async () => {
   let html;
   await installApp(async h => { html = h; }, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5);
   assert.match(html, /Add to Home Screen/);
+});
+
+test('the install bar is offered in a browser until it has been dismissed', () => {
+  const store = value => ({ getItem: () => value });
+  assert.ok(shouldOfferBar(true, store(null)));
+  assert.ok(!shouldOfferBar(true, store('1')));
+  assert.ok(!shouldOfferBar(false, store(null)));
 });

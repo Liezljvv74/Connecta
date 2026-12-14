@@ -9,6 +9,10 @@ globalThis.addEventListener?.('appinstalled', () => document.querySelector('.ins
 export const inBrowser = (win = window) =>
   !(win.matchMedia('(display-mode: standalone)').matches || win.navigator.standalone);
 
+// ✕ is remembered, so the bar doesn't come back on every visit.
+const DISMISSED = 'installBarDismissed';
+export const shouldOfferBar = (browser = inBrowser(), store = localStorage) => browser && !store.getItem(DISMISSED);
+
 export async function installApp(show = dialog, ua = navigator.userAgent, touches = navigator.maxTouchPoints) {
   if (prompt) {
     const event = prompt;
@@ -31,6 +35,6 @@ export function showInstallBar() {
   bar.innerHTML = '<button type="button" class="primary">Install Connecta</button><button type="button" aria-label="Dismiss">✕</button>';
   const [install, close] = bar.children;
   install.addEventListener('click', () => { bar.remove(); installApp(); });
-  close.addEventListener('click', () => bar.remove());
+  close.addEventListener('click', () => { localStorage.setItem(DISMISSED, '1'); bar.remove(); });
   document.body.append(bar);
 }

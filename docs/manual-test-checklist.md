@@ -11,6 +11,7 @@ Run after publishing to GitHub Pages; the camera and install need HTTPS. Use one
 - [ ] On a fresh install the tour appears; Next, Back and Skip tour work, and it does not return after closing and reopening.
 - [ ] About → Show the tour plays it again.
 - [ ] In the browser: the last card's Install Connecta installs (Android) or shows the steps (iPhone); Skip tour leaves an install button that ✕ dismisses. Neither appears in the installed app.
+- [ ] In the browser with a name already saved, the install button shows on opening; after ✕ it stays away.
 
 ## Set up
 - [ ] Add photo, name with an accent (e.g. "Zoë"), mobile, email. A photo taken upright on the phone shows upright (not sideways).
