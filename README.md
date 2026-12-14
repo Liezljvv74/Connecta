@@ -2,7 +2,7 @@
 
 Your business card on your phone: share chosen contact details per business by QR code or contact file, read other people's cards (QR or paper), and keep a log of the people you meet. Installable web app (PWA) for iPhone and Android, no server, no accounts. Everything is stored on the phone; the only thing ever sent out is your coordinates, to OpenStreetMap, to name the place you are at (see Data and privacy).
 
-Design: `docs/superpowers/specs/2026-10-08-connecta-mobile-business-card-design.md` (written before paper-card reading and the place lookup were added, and before the calendar reminder file was removed; its §3.4 reminder and its "out of scope" list are outdated).
+Design: `docs/superpowers/specs/2026-10-08-connecta-mobile-business-card-design.md` (written before paper-card reading and the place lookup were added, the calendar reminder file was removed, and the tour and install button were added; its §3.4 reminder and its "out of scope" list are outdated).
 Phone test list: `docs/manual-test-checklist.md`.
 
 ## What it does
@@ -16,10 +16,12 @@ Five tabs plus ⓘ About (the About screen explains all of this to the user, wit
 | **Scan** | **QR code** mode reads someone's QR business card with the camera and shows the details with "Add to People I met" and "Save to my contacts". **Business card** mode photographs a paper card (or picks a photo) and reads it on the phone; the People form opens pre-filled for checking. Sideways photos are handled. |
 | **Profile** | My details shared by every business (name, photo, mobile, work phone, email, website, address, LinkedIn/social link) and the list of businesses. Each business has a name, logo, job title, its own values for any detail (overriding the personal ones) and which details are shared by default. Each field has a character limit, shown in the form, so a full card fits in one QR code. |
 | **Settings** | **Back up now** (one JSON file with everything), **Restore from backup** (confirmed before anything is replaced; refuses files from a newer app version or damaged files), **Delete all data** (type DELETE to confirm). |
-| **About** | What the app does, privacy, backups, installing, how people receive the card, saving people to contacts step by step (Android and iPhone), tips, support email, version number. A **Show the tour** button replays the six-card tour that new users see on first start (**Skip tour** closes it). In a browser the tour ends with **Install Connecta** (iPhone shows the steps), and skipping shows a dismissable install button. Other browser visitors see the same button until they dismiss it. |
+| **About** | What the app does, privacy, backups, installing, how people receive the card, saving people to contacts step by step (Android and iPhone), tips, support email, version number. A **Show the tour** button replays the tour. |
 
 Other behaviour:
 
+- **Tour**: a new user (no name entered yet) sees six cards once; **Skip tour**, or the phone's back button, closes it.
+- **Install invitation** (browser only, never in the installed app): the tour ends with **Install Connecta**, and every other browser visit shows a bar with the same button until **✕** is tapped. It opens the browser's install window where there is one; otherwise it shows the steps (iPhone and iPad always).
 - **Card reading** uses Tesseract (English, Afrikaans and German). Its ~10 MB of files are downloaded in the background 5 s after the app opens, unless Android reports mobile data or Data Saver (iPhone can't tell, so it downloads on any connection), or on first use. After that it works offline.
 - **Updates** install themselves: the service worker checks for a new version on every return to the app, and the app reloads once when nobody is typing. Data is not touched.
 - **Offline**: every app file is cached by `sw.js`; the app asks the browser for persistent storage, but that is not guaranteed, hence the backup reminders in About.
@@ -39,7 +41,7 @@ Three narrated videos exist (kept in the owner's folders, not in this repository
 - **Scan a card, save the person** (about 1½ min): photograph a paper card and save the person to the phone's contacts, on Android and iPhone.
 - **Feature demo** (about 1½ min): what Connecta does for people who network a lot.
 
-Every step in the videos is also written up in the app under ⓘ About.
+Every step in the videos is also written up in the app under ⓘ About. The videos were made before the tour, the install button and the current app icon.
 
 ## Run it locally
 
@@ -62,6 +64,7 @@ Uses Node's built-in test runner (Node 22+). There is nothing to install. The te
 | `index.html` | The shell: header, `<main>`, the five tabs. Screens are loaded into it. |
 | `js/app.js` | Loads data, switches screens by URL hash (`#share`, `#people`, …), starts the place lookup, registers offline support and the update check, starts the card-reading download. |
 | `js/ui.js` | Shared UI helpers: HTML escaping (`esc`, used for every typed or scanned value), toast, dialogs, file picker, script loader, keep-screen-awake. |
+| `js/tour.js`, `js/install.js` | The new-user tour, and the install invitation for browser visitors. |
 | `js/version.js` | App version and the support email shown in About. |
 | `js/core/` | All logic, no screen code: contact cards and sharing rules (`card.js`), vCard build/parse (`vcard.js`), QR (`qr.js`), paper-card reading (`ocr.js`, `cardtext.js`), place lookup (`place.js`), sharing and saving files (`share.js`), backup (`backup.js`), Excel/CSV export (`export.js`), image shrinking (`image.js`). Reusable by any future UI. |
 | `js/core/storage.js` | The only file that touches IndexedDB. Data has a `schemaVersion`; upgrades go in `migrate()` in `model.js`. |

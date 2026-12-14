@@ -5,6 +5,7 @@ Run after publishing to GitHub Pages; the camera and install need HTTPS. Use one
 ## Install and offline
 - [ ] iPhone: Safari → Share → Add to Home Screen. Icon and name "Connecta" appear.
 - [ ] Android: Chrome → Install app. Icon appears.
+- [ ] The home-screen icon shows the three people from the logo on light blue (an already installed app may need removing and adding again; back up first).
 - [ ] Open from the home screen; turn on flight mode; close and reopen. Every screen still works.
 
 ## Tour
@@ -56,5 +57,6 @@ Run after publishing to GitHub Pages; the camera and install need HTTPS. Use one
 - [ ] Restore a non-backup file: refused, nothing changed.
 
 ## About
+- [ ] ⓘ describes the tour and the Install Connecta button, and shows the current version number at the bottom.
 - [ ] The ⓘ icon opens About from every screen; "Backup and store your data" shows the last backup date.
 - [ ] "Problems or suggestions?" opens an email to Liezljvv74@Gmail.com.
