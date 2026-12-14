@@ -9,14 +9,15 @@ globalThis.addEventListener?.('appinstalled', () => document.querySelector('.ins
 export const inBrowser = (win = window) =>
   !(win.matchMedia('(display-mode: standalone)').matches || win.navigator.standalone);
 
-export async function installApp(show = dialog, ua = navigator.userAgent) {
+export async function installApp(show = dialog, ua = navigator.userAgent, touches = navigator.maxTouchPoints) {
   if (prompt) {
     const event = prompt;
     prompt = null; // a prompt can only be used once
     await event.prompt();
     return;
   }
-  const steps = /iPhone|iPad|iPod/.test(ua)
+  // iPadOS Safari calls itself a Mac; only the touch screen gives it away.
+  const steps = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touches > 1)
     ? `<p>In <strong>Safari</strong>, tap the Share button, then <strong>Add to Home Screen</strong>.</p>
        <p>The installed app may start empty. If you've already entered details here, first use <strong>Settings → Back up now</strong>, then restore in the app.</p>`
     : '<p>Open your browser menu (⋮), then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>';

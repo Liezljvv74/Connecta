@@ -56,7 +56,8 @@ export function dialog(html, buttons, onOpen) {
       d.close();
     });
     d.addEventListener('cancel', () => resolve({ value: null, form }));
-    d.addEventListener('close', () => d.remove());
+    // Chrome can close a dialog without a 'cancel' event; resolving twice does nothing.
+    d.addEventListener('close', () => { resolve({ value: null, form }); d.remove(); });
     document.body.append(d);
     d.showModal();
     onOpen?.(d);

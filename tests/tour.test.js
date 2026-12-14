@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { needsTour, runTour, CARDS } from '../js/tour.js';
+import { installApp } from '../js/install.js';
 import { emptyData } from '../js/core/model.js';
 
 // Answers each card with the next value and records which buttons were offered.
@@ -48,4 +49,10 @@ test('in a browser the tour ends with Install Connecta, and skipping leaves an i
 
   await runTour(answers(0).show, false, install, bar); // installed app: nothing extra
   assert.equal(calls.length, 2);
+});
+
+test('an iPad that calls itself a Mac gets the Safari steps', async () => {
+  let html;
+  await installApp(async h => { html = h; }, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5);
+  assert.match(html, /Add to Home Screen/);
 });

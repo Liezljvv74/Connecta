@@ -28,5 +28,5 @@ export async function runTour(show = dialog, browser = inBrowser(), install = in
     }
     i += value;
   }
-  if (browser) await install();
+  if (browser) install(); // not awaited: the tour counts as seen even if the iPhone steps are never closed
 }
