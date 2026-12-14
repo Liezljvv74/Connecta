@@ -1,42 +1,24 @@
-// Generates the app icons (light-blue square, white card, three dark-blue QR-style corner marks).
-// Run: node tools/make-icons.mjs
-import { deflateSync, crc32 } from 'node:zlib';
-import { writeFileSync, mkdirSync } from 'node:fs';
+// Generates the app icons from the logo's people mark on the banner blue.
+// Run: node tools/make-icons.mjs   (needs Chrome; set CHROME to its path if not found)
+import { readFileSync, writeFileSync, rmSync, mkdtempSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const LIGHT_BLUE = [151, 175, 218]; // #97AFDA, logo blue 40% lighter
-const DARK_BLUE = [49, 73, 116]; // #314974, logo blue 40% darker
-const WHITE = [255, 255, 255];
+const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const logo = readFileSync('Public/connecta-full-logo.svg', 'utf8');
+const mark = logo.match(/<svg class="mark"[\s\S]*?>([\s\S]*?)<\/svg>/)[1];
+// The viewBox keeps the mark inside the middle 80%, so Android's round/squircle crop cannot cut it.
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -2 230 230" width="512" height="512">
+<rect x="-15" y="-2" width="230" height="230" fill="#97afda"/>${mark}</svg>`;
 
-function pixel(x, y) {
-  if (x < 0.18 || x > 0.82 || y < 0.18 || y > 0.82) return LIGHT_BLUE;
-  for (const [cx, cy] of [[0.36, 0.36], [0.64, 0.36], [0.36, 0.64]]) {
-    const m = Math.max(Math.abs(x - cx), Math.abs(y - cy));
-    if (m < 0.035 || (m > 0.065 && m < 0.1)) return DARK_BLUE;
-  }
-  return WHITE;
+const dir = mkdtempSync(join(tmpdir(), 'icons-'));
+const page = join(dir, 'icon.html');
+writeFileSync(page, `<body style="margin:0">${svg}</body>`);
+for (const size of [180, 192, 512]) {
+  execFileSync(CHROME, ['--headless', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${join(dir, 'profile')}`,
+    `--force-device-scale-factor=${size / 512}`, '--window-size=512,512',
+    `--screenshot=${resolve(`icons/icon-${size}.png`)}`, pathToFileURL(page).href], { stdio: 'ignore' });
 }
-
-function png(size) {
-  const row = size * 4 + 1;
-  const raw = Buffer.alloc(row * size);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const [r, g, b] = pixel((x + 0.5) / size, (y + 0.5) / size);
-      raw.set([r, g, b, 255], y * row + 1 + x * 4);
-    }
-  }
-  const chunk = (type, data) => {
-    const body = Buffer.concat([Buffer.from(type), data]);
-    const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
-    const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(body));
-    return Buffer.concat([len, body, crc]);
-  };
-  const header = Buffer.alloc(13);
-  header.writeUInt32BE(size, 0);
-  header.writeUInt32BE(size, 4);
-  header.set([8, 6, 0, 0, 0], 8); // 8-bit RGBA
-  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
-}
-
-mkdirSync('icons', { recursive: true });
-for (const size of [180, 192, 512]) writeFileSync(`icons/icon-${size}.png`, png(size));
+rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
