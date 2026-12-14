@@ -11,6 +11,7 @@ export function render(root, ctx) {
     <details open>
       <summary>What Connecta does</summary>
       <p>Connecta is your digital business card, with quick networking notes. Pick one of your businesses, let people scan the QR code, or send them your contact file. Afterwards, note who you met so you remember to follow up.</p>
+      <p><strong>New to Connecta?</strong> A short tour appears the first time, before you've entered your name. <strong>Skip tour</strong> closes it, and <strong>Show the tour</strong> at the top of this page plays it again.</p>
     </details>
 
     <details>
@@ -37,9 +38,12 @@ export function render(root, ctx) {
 
     <details>
       <summary>Installing on your phone</summary>
+      <p>While you use Connecta in a browser, an <strong>Install Connecta</strong> button appears at the bottom of the screen (tap <strong>✕</strong> to hide it for good), and the tour ends with the same button. On Android it opens the phone's install window, or shows you the steps. On iPhone it shows the steps.</p>
+      <p>To install it yourself:</p>
       <p><strong>iPhone:</strong> open the Connecta link in <strong>Safari</strong> (other browsers can't install it), tap the Share button, then <strong>Add to Home Screen</strong>.</p>
       <p><strong>Android:</strong> open the link in <strong>Chrome</strong>, tap the menu (⋮), then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
-      <p>Once installed, Connecta works without internet.</p>
+      <p>Once installed, Connecta works without internet. Its icon on your phone shows the three people from the Connecta logo.</p>
+      <p><strong>iPhone:</strong> the installed app may start empty. If you've already entered details in Safari, back up there first (<strong>Settings → Back up now</strong>), then restore in the installed app.</p>
       <p><strong>Reading paper business cards</strong> needs an extra download of about 10 MB, once. Connecta does this by itself in the background the first time you open it on Wi-Fi. On iPhone it can't tell Wi-Fi from mobile data, so it may use mobile data. If it hasn't happened yet when you first scan a paper card, it downloads then, on Wi-Fi or mobile data. After that, card reading works without internet too.</p>
       <p>Tip: after installing, open Connecta once on Wi-Fi and leave it open for a minute.</p>
     </details>

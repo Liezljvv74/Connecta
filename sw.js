@@ -1,8 +1,8 @@
 // Offline support: caches every app file.
 // VERSION matches js/version.js. BUILD is a fingerprint of the app files, written by `npm run stamp`;
 // any code change alters it, so phones always pick up the new files (a test checks it is current).
-const VERSION = 'connecta-1.0.17';
-const BUILD = '6a6f2e9e67db';
+const VERSION = 'connecta-1.0.18';
+const BUILD = '3610ecc3b790';
 const CACHE = `${VERSION}-${BUILD}`;
 // Card-reading files (~10 MB) are cached on first use only, and kept across app updates.
 // Change this name if the files in vendor/tesseract/ ever change.
