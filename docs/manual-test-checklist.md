@@ -7,6 +7,11 @@ Run after publishing to GitHub Pages; the camera and install need HTTPS. Use one
 - [ ] Android: Chrome → Install app. Icon appears.
 - [ ] Open from the home screen; turn on flight mode; close and reopen. Every screen still works.
 
+## Tour
+- [ ] On a fresh install the tour appears; Next, Back and Skip tour work, and it does not return after closing and reopening.
+- [ ] About → Show the tour plays it again.
+- [ ] In the browser: the last card's Install Connecta installs (Android) or shows the steps (iPhone); Skip tour leaves an install button that ✕ dismisses. Neither appears in the installed app.
+
 ## Set up
 - [ ] Add photo, name with an accent (e.g. "Zoë"), mobile, email. A photo taken upright on the phone shows upright (not sideways).
 - [ ] Each field shows "(max N characters)" and stops accepting text at the limit.

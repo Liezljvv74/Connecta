@@ -1,6 +1,7 @@
 // Starts the app: loads saved data, shows the screen named in the URL hash, registers offline support.
 import { loadAll, savePart, requestPersist } from './core/storage.js';
 import { esc, toast, canReloadNow } from './ui.js';
+import { needsTour, runTour } from './tour.js';
 
 const TITLES = { share: 'Share', people: 'People I met', scan: 'Scan a card', profile: 'Profile', settings: 'Settings', about: 'About Connecta' };
 
@@ -64,6 +65,7 @@ async function start() {
   requestPersist();
   addEventListener('hashchange', show);
   show();
+  if (needsTour(ctx.state)) runTour().then(() => { ctx.state.settings.tourSeen = true; ctx.save('settings'); });
   import('./core/place.js').then(m => m.currentPlace()); // so Event is ready when the first person is added
   if ('serviceWorker' in navigator) {
     const hadController = !!navigator.serviceWorker.controller;
