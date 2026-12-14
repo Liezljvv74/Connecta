@@ -2,9 +2,12 @@
 import { APP_VERSION, SUPPORT_EMAIL } from '../version.js';
 import { lastBackupText } from '../core/backup.js';
 import { esc } from '../ui.js';
+import { runTour } from '../tour.js';
 
 export function render(root, ctx) {
   root.innerHTML = `
+    <button type="button" data-tour>Show the tour</button>
+
     <details open>
       <summary>What Connecta does</summary>
       <p>Connecta is your digital business card, with quick networking notes. Pick one of your businesses, let people scan the QR code, or send them your contact file. Afterwards, note who you met so you remember to follow up.</p>
@@ -87,5 +90,6 @@ export function render(root, ctx) {
     </details>
 
     <p class="hint">Connecta version ${esc(APP_VERSION)}</p>`;
+  root.querySelector('[data-tour]').addEventListener('click', () => runTour());
   root.querySelector('[data-go]').addEventListener('click', () => ctx.go('settings'));
 }
